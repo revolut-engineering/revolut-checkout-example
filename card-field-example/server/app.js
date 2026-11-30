@@ -158,7 +158,7 @@ app.get(["/", "/card_field"], (req, res) => {
 
 // Checkout Page
 app.get("/checkout", (req, res) => {
-  res.render("checkout");
+  res.render(req.query.lang === "da" ? "checkout-da" : "checkout");
 });
 
 app.get("/config", (req, res) => {
