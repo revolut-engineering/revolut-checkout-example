@@ -167,3 +167,9 @@ A webhook is a trigger, not final payment proof. Before fulfilling an order, ret
 ---
 
 © Revolut LTD
+
+## Danish checkout page
+
+After creating a sandbox order through the example, add `&lang=da` to the checkout URL (`/checkout?order=ORDER_TOKEN&lang=da`). This selects a Danish version of the surrounding form, navigation and payment notifications. The English example remains the default.
+
+The Revolut-hosted card field is explicitly configured with `locale: "en"`: this example does not add Danish support to the SDK or hosted checkout. A Danish notice on the page explains this limitation. Hosted validation errors are summarized in Danish; the card field retains its own English field-level feedback. Amounts, currencies and payment submission are unchanged.

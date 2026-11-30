@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="da" xmlns="http://www.w3.org/1999/html">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eksempel på kortbetaling</title>
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/sidebar.css" />
+    <link rel="stylesheet" href="./css/form.css" />
+    <link rel="stylesheet" href="./css/modal.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <%- include("./partials/sidebar-da.html") %>
+      <main>
+        <h1>Betaling</h1>
+        <p>Formularen er på dansk. Det sikre kortfelt vises på engelsk.</p>
+        <form id="checkoutForm">
+          <label for="name">Fulde navn</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Indtast dit fulde navn"
+            required
+          />
+
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Indtast din e-mailadresse"
+            required
+          />
+
+          <!-- Card field -->
+          <div id="card-field" class="input-card"></div>
+
+          <button type="submit">Betal</button>
+        </form>
+        <div id="notifications" role="alert"></div>
+        <div class="overlay" id="overlay">
+          <div class="popup">
+            <span class="close-btn" id="close-btn">✕</span>
+            <div id="popup-content"></div>
+            <button class="done-btn" id="done-btn">Luk</button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./checkout-da.js"></script>
+  </body>
+</html>
